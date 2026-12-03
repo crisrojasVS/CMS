@@ -1,3 +1,6 @@
+# Frontend: va en su propio repositorio
+/interfaz/
+
 # Secretos
 .env
 .env.*
