@@ -19,6 +19,8 @@ Edita `.env`: pon `ADMIN_EMAIL`, `ADMIN_PASSWORD` y, mientras no tengas Docker,
 
 Documentación para probar la API: <http://127.0.0.1:8000/docs> (desactivada en producción).
 
+Para "Generar" y "Subir" también debe estar corriendo `builder-api` (puerto 8001).
+
 ## Pruebas
 
 ```powershell
@@ -32,7 +34,8 @@ Documentación para probar la API: <http://127.0.0.1:8000/docs> (desactivada en 
 | Cualquiera | `GET /api/health`, `/api/posts`, `/api/posts/{slug}`, `/api/posts/{slug}/comments`, `/api/categories`, `/api/landing` |
 | Sesión | `POST /api/auth/register`, `/api/auth/login`, `GET /api/auth/me` |
 | Usuario | `/api/me/posts` (crear, editar, borrar), `POST /api/posts/{slug}/comments`, `PUT` y `DELETE /api/comments/{id}` |
-| Admin | `/api/admin/stats`, `/posts` (+ `/approve`, `/reject`), `/comments`, `/categories`, `/users`, `/landing` |
+| Admin | `/api/admin/stats`, `/posts` (+ `/approve`, `/reject`), `/comments`, `/categories`, `/users`, `/landing`, `/site`, `POST /build`, `POST /deploy` |
+| Vista previa | `GET /api/preview/{build_id}/…` (identificador aleatorio, página aislada) |
 
 La sesión se envía en la cabecera `Authorization: Bearer <token>`.
 

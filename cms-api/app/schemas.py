@@ -255,3 +255,28 @@ class StatsOut(BaseModel):
     comments: int
     users: int
     last_published_at: datetime | None
+
+
+# ---------- Sitio ----------
+class BuildOut(ORMModel):
+    build_id: str
+    created_at: datetime
+    posts_count: int
+    pages: int
+    seconds: float
+    log: str
+    deployed_at: datetime | None
+    deploy_url: str | None
+    deploy_state: str | None
+
+
+class DeployIn(BaseModel):
+    build_id: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{32}$")]
+
+
+class SiteStateOut(BaseModel):
+    builder_online: bool
+    vercel_configured: bool
+    outdated: bool
+    build: BuildOut | None
+    last_deploy: BuildOut | None

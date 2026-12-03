@@ -1,0 +1,18 @@
+---
+import Cards from '../../components/Cards.astro'
+import Base from '../../layouts/Base.astro'
+import { categories, posts, type Category } from '../../lib/content'
+
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { slug: category.slug }, props: { category } }))
+}
+const { category } = Astro.props as { category: Category }
+const root = '../../'
+---
+<Base root={root} title={category.name}>
+  <section class="block">
+    <a class="more" href={root}>← Inicio</a>
+    <h1>{category.name}</h1>
+    <Cards root={root} posts={posts.filter((post) => post.category?.id === category.id)} />
+  </section>
+</Base>

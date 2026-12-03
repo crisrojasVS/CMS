@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro'
+import { appUrl, posts, readingTime, renderMarkdown, shortDate, type Post } from '../../lib/content'
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }))
+}
+const { post } = Astro.props as { post: Post }
+const root = '../../'
+---
+<Base root={root} title={post.title} description={post.summary}>
+  <article class="article">
+    <a class="more" href={root}>← Inicio</a>
+    {post.category && <a class="chip" href={`${root}categoria/${post.category.slug}/`}>{post.category.name}</a>}
+    <h1>{post.title}</h1>
+    {post.summary && <p class="lead">{post.summary}</p>}
+    <small>{post.author.name} · {shortDate(post.published_at)} · {readingTime(post.content)}</small>
+    {post.cover_image_url && <img class="picture" src={post.cover_image_url} alt="" />}
+    <div class="content" set:html={renderMarkdown(post.content)} />
+    {post.tags.length > 0 && <div class="chips">{post.tags.map((tag) => <span class="chip">#{tag}</span>)}</div>}
+    <a class="button" href={`${appUrl}/guia/${post.slug}#comentarios`} target="_blank" rel="noopener">Ver y escribir comentarios</a>
+  </article>
+</Base>

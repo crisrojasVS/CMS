@@ -10,6 +10,9 @@ os.environ.update(
     ADMIN_EMAIL="admin@example.com",
     ADMIN_PASSWORD="clave-de-prueba",
     ADMIN_NAME="Admin",
+    BUILDER_KEY="clave-de-prueba-del-builder-0123456789",
+    BUILDER_URL="http://builder.test",
+    APP_URL="http://app.test",
 )
 
 import pytest  # noqa: E402

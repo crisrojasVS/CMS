@@ -1,0 +1,40 @@
+---
+import { appUrl, categories, landing, link } from '../lib/content'
+
+interface Props {
+  root: string
+  title?: string
+  description?: string
+}
+const { root, title, description = landing.hero.subtitle } = Astro.props
+const style = `--primary:${landing.theme.primary_color};--secondary:${landing.theme.secondary_color}`
+---
+<!doctype html>
+<html lang="es" style={style}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title ? `${title} · ${landing.site_name}` : landing.site_name}</title>
+    <link rel="stylesheet" href={`${root}styles.css`} />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href={root}><span class="mark">ϟ</span>{landing.site_name}</a>
+      <nav>
+        {landing.nav.map((item) => <a href={link(root, item.url)}>{item.label}</a>)}
+        <a class="button" href={`${appUrl}/entrar`} target="_blank" rel="noopener">Publicar o iniciar sesión</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    {landing.categories.visible && categories.length > 0 && (
+      <section id="categorias" class="block">
+        <h2>{landing.categories.title}</h2>
+        <div class="chips">
+          {categories.map((category) => <a class="chip" href={`${root}categoria/${category.slug}/`}>{category.name}</a>)}
+        </div>
+      </section>
+    )}
+    <footer>{landing.footer_text}</footer>
+  </body>
+</html>

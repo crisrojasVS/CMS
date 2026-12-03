@@ -1,0 +1,24 @@
+---
+import { readingTime, searchable, shortDate, type Post } from '../lib/content'
+
+interface Props {
+  root: string
+  posts: Post[]
+  search?: boolean
+}
+const { root, posts, search = false } = Astro.props
+---
+{posts.length === 0 && <p class="empty">Todavía no hay guías publicadas.</p>}
+<div class="cards">
+  {posts.map((post) => (
+    <a class="card" href={`${root}guia/${post.slug}/`} data-search={search ? searchable(post) : undefined}>
+      <div class="cover">{post.cover_image_url && <img src={post.cover_image_url} alt="" loading="lazy" />}</div>
+      <div class="card-body">
+        {post.category && <span class="chip">{post.category.name}</span>}
+        <h3>{post.title}</h3>
+        <p>{post.summary}</p>
+        <small>{readingTime(post.content)} · {shortDate(post.published_at)}</small>
+      </div>
+    </a>
+  ))}
+</div>

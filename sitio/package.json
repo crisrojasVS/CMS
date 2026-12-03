@@ -1,0 +1,20 @@
+{
+  "name": "solusblog-sitio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/fonts.mjs",
+    "dev": "astro dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/space-grotesk": "^5.2.10",
+    "astro": "^7.4.14",
+    "marked": "^18.4.0",
+    "sanitize-html": "^2.18.2"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

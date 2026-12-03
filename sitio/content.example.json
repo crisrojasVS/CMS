@@ -1,0 +1,40 @@
+{
+  "app_url": "http://localhost:5173",
+  "landing": {
+    "site_name": "SolusBlog",
+    "nav": [
+      { "label": "Inicio", "url": "/" },
+      { "label": "Categorías", "url": "/#categorias" },
+      { "label": "Acerca de", "url": "/#acerca" }
+    ],
+    "hero": {
+      "visible": true,
+      "badge": "Guías para Windows 11",
+      "title": "Soluciones rápidas a los errores más comunes de Windows",
+      "subtitle": "Guías paso a paso, probadas y explicadas con claridad.",
+      "search_placeholder": "Buscar un error, p. ej. 0x80070005",
+      "image_url": ""
+    },
+    "latest": { "visible": true, "title": "Últimas guías", "limit": 6 },
+    "featured": { "visible": false, "title": "Guías destacadas", "post_ids": [] },
+    "categories": { "visible": true, "title": "Categorías" },
+    "about": { "visible": true, "title": "Acerca de", "text": "SolusBlog reúne soluciones a errores de Windows 11.", "image_url": "" },
+    "footer_text": "© SolusBlog",
+    "theme": { "primary_color": "#22d3ee", "secondary_color": "#8b5cf6" }
+  },
+  "categories": [{ "id": 1, "name": "Actualizaciones", "slug": "actualizaciones" }],
+  "posts": [
+    {
+      "id": 1,
+      "title": "Error 0x800F0922 al instalar actualizaciones",
+      "slug": "error-0x800f0922",
+      "summary": "Guía paso a paso.",
+      "content": "## Síntomas\nLa actualización falla.\n\n## Solución\n1. Reinicia el equipo.",
+      "cover_image_url": null,
+      "category": { "id": 1, "name": "Actualizaciones", "slug": "actualizaciones" },
+      "tags": ["update"],
+      "author": { "name": "Admin" },
+      "published_at": "2026-12-02T10:00:00Z"
+    }
+  ]
+}

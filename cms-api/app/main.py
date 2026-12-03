@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
 from .database import Base, SessionLocal, engine
-from .routers import admin, auth, community, landing, public
+from .routers import admin, auth, community, landing, public, site
 from .seed import seed
 
 
@@ -35,5 +35,6 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 
-for module in (public, auth, community, admin, landing):
+for module in (public, auth, community, admin, landing, site):
     app.include_router(module.router)
+app.include_router(site.preview)

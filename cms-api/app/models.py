@@ -94,3 +94,21 @@ class LandingConfig(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     data: Mapped[dict] = mapped_column(JSON)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)
+
+
+class SiteBuild(Base):
+    """Cada sitio generado por el Builder y, si se subió, su dirección en Vercel."""
+
+    __tablename__ = "site_builds"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    build_id: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    posts_count: Mapped[int]
+    pages: Mapped[int]
+    seconds: Mapped[float]
+    log: Mapped[str] = mapped_column(Text, default="")
+    content_hash: Mapped[str] = mapped_column(String(64))
+    deployed_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    deploy_url: Mapped[str | None] = mapped_column(String(500))
+    deploy_state: Mapped[str | None] = mapped_column(String(20))

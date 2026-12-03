@@ -1,0 +1,42 @@
+---
+import Cards from '../components/Cards.astro'
+import Base from '../layouts/Base.astro'
+import { landing, posts } from '../lib/content'
+
+const root = './'
+const featured = landing.featured.post_ids.flatMap((id) => posts.find((post) => post.id === id) ?? [])
+---
+<Base root={root}>
+  {landing.hero.visible && (
+    <section class="hero">
+      {landing.hero.badge && <span class="pill">{landing.hero.badge}</span>}
+      <h1>{landing.hero.title}</h1>
+      <p>{landing.hero.subtitle}</p>
+      <form class="search" action={`${root}buscar/`}>
+        <input type="search" name="q" maxlength="100" aria-label="Buscar" placeholder={landing.hero.search_placeholder} />
+        <button class="button">Buscar</button>
+      </form>
+      {landing.hero.image_url && <img class="picture" src={landing.hero.image_url} alt="" />}
+    </section>
+  )}
+  {landing.featured.visible && featured.length > 0 && (
+    <section class="block">
+      <h2>{landing.featured.title}</h2>
+      <Cards root={root} posts={featured} />
+    </section>
+  )}
+  {landing.latest.visible && (
+    <section class="block">
+      <h2>{landing.latest.title}</h2>
+      <Cards root={root} posts={posts.slice(0, landing.latest.limit)} />
+      {posts.length > landing.latest.limit && <a class="more" href={`${root}buscar/`}>Ver todas las guías →</a>}
+    </section>
+  )}
+  {landing.about.visible && (
+    <section id="acerca" class="block">
+      <h2>{landing.about.title}</h2>
+      <p class="about">{landing.about.text}</p>
+      {landing.about.image_url && <img class="picture" src={landing.about.image_url} alt="" />}
+    </section>
+  )}
+</Base>

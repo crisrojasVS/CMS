@@ -1,0 +1,18 @@
+---
+import Cards from '../components/Cards.astro'
+import Base from '../layouts/Base.astro'
+import { landing, posts } from '../lib/content'
+
+const root = '../'
+---
+<Base root={root} title="Buscar">
+  <section class="block">
+    <h1>Busca tu problema</h1>
+    <div class="search">
+      <input id="q" type="search" maxlength="100" aria-label="Buscar" placeholder={landing.hero.search_placeholder} />
+    </div>
+    <p id="nothing" class="empty" hidden>No encontramos guías con esa búsqueda.</p>
+    <Cards root={root} posts={posts} search />
+  </section>
+  <script is:inline src={`${root}buscar.js`}></script>
+</Base>
