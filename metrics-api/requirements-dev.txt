@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8,<10
+httpx>=0.28,<1
+# MongoDB en memoria para pruebas y para probar sin instalar MongoDB
+mongomock>=4.3,<5

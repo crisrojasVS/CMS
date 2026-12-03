@@ -38,6 +38,7 @@ def site_content(db: Session) -> dict:
     categories = db.scalars(select(Category).order_by(Category.name)).all()
     return {
         "app_url": get_settings().app_url,
+        "api_url": get_settings().public_api_url.rstrip("/"),
         "landing": read_landing(db).model_dump(mode="json", exclude={"updated_at"}),
         "categories": [{"id": c.id, "name": c.name, "slug": c.slug} for c in categories],
         "posts": [PostOut.model_validate(p).model_dump(mode="json") for p in posts],

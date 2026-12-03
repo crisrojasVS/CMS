@@ -52,6 +52,7 @@ def test_build_preview_deploy(client, admin, user, builder):
     assert build.status_code == 201, build.text
     sent = builder["content"]
     assert [p["title"] for p in sent["posts"]] == ["Visible"]
+    assert sent["api_url"] == "http://api.test"
     assert sent["app_url"] == "http://app.test" and "email" not in json.dumps(sent)
 
     page = client.get(f"/api/preview/{BUILD_ID}/")

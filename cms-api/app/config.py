@@ -19,6 +19,11 @@ class Settings(BaseSettings):
     # API Builder (genera y sube el sitio)
     builder_url: str = "http://127.0.0.1:8001"
     builder_key: str = ""
+    # API de Métricas
+    metrics_url: str = "http://127.0.0.1:8002"
+    metrics_key: str = ""
+    # Dirección pública de esta API: el sitio publicado envía ahí las vistas.
+    public_api_url: str = "http://127.0.0.1:8000"
     # Dirección de la interfaz: el sitio público enlaza ahí para comentar e iniciar sesión.
     app_url: str = "http://localhost:5173"
 
@@ -28,6 +33,8 @@ class Settings(BaseSettings):
             raise ValueError("JWT_SECRET es obligatorio en producción (mínimo 32 caracteres)")
         if self.environment == "production" and len(self.builder_key) < 24:
             raise ValueError("BUILDER_KEY es obligatoria en producción (mínimo 24 caracteres)")
+        if self.environment == "production" and len(self.metrics_key) < 24:
+            raise ValueError("METRICS_KEY es obligatoria en producción (mínimo 24 caracteres)")
         if not self.jwt_secret:
             # Solo en desarrollo: las sesiones se cierran al reiniciar.
             self.jwt_secret = secrets.token_urlsafe(48)

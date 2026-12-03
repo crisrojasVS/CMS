@@ -1,12 +1,13 @@
 ---
-import { appUrl, categories, landing, link } from '../lib/content'
+import { apiUrl, appUrl, categories, landing, link } from '../lib/content'
 
 interface Props {
   root: string
   title?: string
   description?: string
+  post?: string
 }
-const { root, title, description = landing.hero.subtitle } = Astro.props
+const { root, title, description = landing.hero.subtitle, post } = Astro.props
 const style = `--primary:${landing.theme.primary_color};--secondary:${landing.theme.secondary_color}`
 ---
 <!doctype html>
@@ -36,5 +37,6 @@ const style = `--primary:${landing.theme.primary_color};--secondary:${landing.th
       </section>
     )}
     <footer>{landing.footer_text}</footer>
+    {apiUrl && <script is:inline src={`${root}metricas.js`} data-api={apiUrl} data-post={post}></script>}
   </body>
 </html>

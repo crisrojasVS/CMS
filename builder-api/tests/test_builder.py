@@ -99,3 +99,17 @@ def test_deploy_error_message(settings, tmp_path):
     transport = httpx.MockTransport(lambda _: httpx.Response(403, json={"error": {"message": "token inválido"}}))
     with pytest.raises(vercel.DeployFailed, match="token inválido"):
         vercel.deploy(settings, tmp_path, transport=transport)
+
+
+def test_site_reports_views_only_when_there_is_an_api(client, content):
+    content["api_url"] = "https://api.example.com/"
+    build_id = client.post("/builds", json=content).json()["build_id"]
+    base = f"/builds/{build_id}/files"
+    page = client.get(f"{base}/guia/error-0x800f0922/").text
+    assert 'src="../../metricas.js"' in page and 'data-api="https://api.example.com"' in page
+    assert 'data-post="error-0x800f0922"' in page and "data-post" not in client.get(f"{base}/").text
+    assert client.get(f"{base}/metricas.js").status_code == 200
+
+    content["api_url"] = ""
+    build_id = client.post("/builds", json=content).json()["build_id"]
+    assert "metricas.js" not in client.get(f"/builds/{build_id}/files/").text

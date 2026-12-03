@@ -13,6 +13,9 @@ os.environ.update(
     BUILDER_KEY="clave-de-prueba-del-builder-0123456789",
     BUILDER_URL="http://builder.test",
     APP_URL="http://app.test",
+    METRICS_KEY="clave-de-prueba-de-metricas-0123456789",
+    METRICS_URL="http://metrics.test",
+    PUBLIC_API_URL="http://api.test",
 )
 
 import pytest  # noqa: E402

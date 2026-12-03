@@ -33,6 +33,7 @@ export interface Landing {
 }
 export interface Content {
   app_url: string
+  api_url?: string
   landing: Landing
   categories: Category[]
   posts: Post[]
@@ -43,6 +44,8 @@ const file = resolve(process.env.CONTENT_FILE || 'content.example.json')
 export const content: Content = JSON.parse(readFileSync(file, 'utf-8'))
 export const { landing, posts, categories } = content
 export const appUrl = content.app_url.replace(/\/$/, '')
+
+export const apiUrl = (content.api_url ?? '').replace(/\/$/, '')
 
 /** Convierte un enlace del menú en relativo para que funcione en la vista previa y en Vercel. */
 export const link = (root: string, url: string) => (url.startsWith('/') ? root + url.slice(1) : url)

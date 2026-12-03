@@ -280,3 +280,44 @@ class SiteStateOut(BaseModel):
     outdated: bool
     build: BuildOut | None
     last_deploy: BuildOut | None
+
+
+ClientId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9-]{8,64}$")]
+
+
+class ViewIn(BaseModel):
+    """Aviso de una vista que envía el sitio público."""
+
+    view_id: ClientId
+    visitor_id: ClientId
+    path: str = Field(max_length=300, pattern=r"^/")
+    post_slug: str | None = Field(None, max_length=220)
+    seconds: int = Field(0, ge=0, le=3600)
+
+
+class DayMetrics(BaseModel):
+    fecha: str
+    visitas: int
+    visitantes: int
+
+
+class PageMetrics(BaseModel):
+    slug: str
+    titulo: str
+    visitas: int
+    visitantes: int
+    tiempo_promedio: int
+
+
+class MetricsOut(BaseModel):
+    online: bool
+    visitas: int = 0
+    visitantes_unicos: int = 0
+    tiempo_promedio: int = 0
+    tiempo_total: int = 0
+    total_visitas: int = 0
+    total_visitantes: int = 0
+    variacion_visitas: float | None = None
+    variacion_visitantes: float | None = None
+    por_dia: list[DayMetrics] = []
+    mas_vistas: list[PageMetrics] = []

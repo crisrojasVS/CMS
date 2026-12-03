@@ -22,6 +22,7 @@ def require_key(x_builder_key: str = Header(""), settings: Settings = Depends(ge
 
 class Content(BaseModel):
     app_url: str
+    api_url: str = ""
     landing: dict
     categories: list[dict]
     posts: list[dict]

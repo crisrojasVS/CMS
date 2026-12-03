@@ -19,7 +19,8 @@ Edita `.env`: pon `ADMIN_EMAIL`, `ADMIN_PASSWORD` y, mientras no tengas Docker,
 
 Documentación para probar la API: <http://127.0.0.1:8000/docs> (desactivada en producción).
 
-Para "Generar" y "Subir" también debe estar corriendo `builder-api` (puerto 8001).
+Para "Generar" y "Subir" también debe estar corriendo `builder-api` (puerto 8001),
+y para las analíticas `metrics-api` (puerto 8002).
 
 ## Pruebas
 
@@ -35,6 +36,7 @@ Para "Generar" y "Subir" también debe estar corriendo `builder-api` (puerto 800
 | Sesión | `POST /api/auth/register`, `/api/auth/login`, `GET /api/auth/me` |
 | Usuario | `/api/me/posts` (crear, editar, borrar), `POST /api/posts/{slug}/comments`, `PUT` y `DELETE /api/comments/{id}` |
 | Admin | `/api/admin/stats`, `/posts` (+ `/approve`, `/reject`), `/comments`, `/categories`, `/users`, `/landing`, `/site`, `POST /build`, `POST /deploy` |
+| Métricas | `POST /api/metrics/events` (lo usa el sitio), `GET /api/admin/metrics?days=7` (admin) |
 | Vista previa | `GET /api/preview/{build_id}/…` (identificador aleatorio, página aislada) |
 
 La sesión se envía en la cabecera `Authorization: Bearer <token>`.
