@@ -1,0 +1,5 @@
+# Los archivos que se ejecutan en Linux deben conservar saltos de línea LF
+*.sh text eol=lf
+*Dockerfile text eol=lf
+Caddyfile text eol=lf
+*.yml text eol=lf

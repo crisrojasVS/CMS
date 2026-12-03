@@ -1,0 +1,124 @@
+# Las 3 APIs y las 2 bases de datos en un solo servidor.
+# Solo Caddy publica puertos; todo lo demás vive en la red interna.
+name: solusblog
+
+x-api: &api
+  restart: unless-stopped
+  logging: &logging
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: cms
+      POSTGRES_DB: cms
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en deploy/.env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cms -d cms"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    logging: *logging
+    # Poca memoria reservada para caber en una instancia pequeña
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: metricas
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?falta MONGO_PASSWORD en deploy/.env}
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 15s
+      timeout: 10s
+      retries: 12
+
+  cms:
+    <<: *api
+    build: { context: .., dockerfile: deploy/cms.Dockerfile }
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+psycopg://cms:${POSTGRES_PASSWORD}@postgres:5432/cms
+      JWT_SECRET: ${JWT_SECRET:?falta JWT_SECRET en deploy/.env}
+      CORS_ORIGINS: ${CORS_ORIGINS:?falta CORS_ORIGINS en deploy/.env}
+      APP_URL: ${APP_URL:?falta APP_URL en deploy/.env}
+      PUBLIC_API_URL: https://${DOMAIN:?falta DOMAIN en deploy/.env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-Admin}
+      BUILDER_URL: http://builder:8001
+      BUILDER_KEY: ${BUILDER_KEY:?falta BUILDER_KEY en deploy/.env}
+      METRICS_URL: http://metrics:8002
+      METRICS_KEY: ${METRICS_KEY:?falta METRICS_KEY en deploy/.env}
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
+      interval: 15s
+      timeout: 6s
+      retries: 8
+
+  builder:
+    <<: *api
+    build: { context: .., dockerfile: deploy/builder.Dockerfile }
+    environment:
+      ENVIRONMENT: production
+      BUILDER_KEY: ${BUILDER_KEY}
+      VERCEL_TOKEN: ${VERCEL_TOKEN:-}
+      VERCEL_PROJECT: ${VERCEL_PROJECT:-solusblog-sitio}
+      VERCEL_TEAM_ID: ${VERCEL_TEAM_ID:-}
+    volumes:
+      - builds:/srv/builder-api/builds
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4)"]
+      interval: 15s
+      timeout: 6s
+      retries: 8
+
+  metrics:
+    <<: *api
+    build: { context: .., dockerfile: deploy/metrics.Dockerfile }
+    environment:
+      ENVIRONMENT: production
+      MONGO_URL: mongodb://metricas:${MONGO_PASSWORD}@mongo:27017/?authSource=admin
+      MONGO_DB: metricas
+      METRICS_KEY: ${METRICS_KEY}
+    depends_on:
+      mongo: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=4)"]
+      interval: 15s
+      timeout: 6s
+      retries: 8
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging: *logging
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      cms: { condition: service_healthy }
+
+volumes:
+  postgres-data:
+  mongo-data:
+  builds:
+  caddy-data:
+  caddy-config:

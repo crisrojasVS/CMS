@@ -1,0 +1,16 @@
+# Las imágenes solo necesitan el código del backend. Nunca incluir secretos.
+.git
+interfaz
+**/.env
+**/.env.*
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/*.db
+**/node_modules
+**/dist
+**/.astro
+**/.vercel
+**/tests
+builder-api/builds
+sitio/public/fonts
